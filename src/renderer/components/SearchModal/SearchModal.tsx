@@ -137,22 +137,6 @@ export default function SearchModal({ onClose, onSelect, keyboardOpen, onFreeSea
     }
   }, [sourceVyla, sourceTorrent, sourceUsenet])
 
-  // Track results scroll position
-  useEffect(() => {
-    if (resultsRef.current) {
-      const handleScroll = () => setResultsScrollPosition(resultsRef.current?.scrollTop || 0)
-      resultsRef.current.addEventListener('scroll', handleScroll)
-      return () => resultsRef.current?.removeEventListener('scroll', handleScroll)
-    }
-  }, [])
-
-  // Restore results scroll position when query changes
-  useEffect(() => {
-    if (resultsRef.current && resultsScrollPosition > 0) {
-      resultsRef.current.scrollTop = resultsScrollPosition
-    }
-  }, [resultsScrollPosition, query])
-
   useEffect(() => {
     const sections = (): Array<{ id: 'input' | 'filter' | 'result'; count: number }> => [
       { id: 'input', count: 1 },

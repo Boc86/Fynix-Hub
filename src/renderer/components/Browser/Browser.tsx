@@ -39,7 +39,6 @@ export default function Browser({ onSelectMedia, onContextMenu, mediaTypeFilter,
   const browserRef = useRef<HTMLDivElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const providerTrackRef = useRef<HTMLDivElement | null>(null)
-  const [scrollPosition, setScrollPosition] = useState(0)
   const [focusedRow, setFocusedRow] = useState(0)
   const [focusedCard, setFocusedCard] = useState(0)
   const [scrolled, setScrolled] = useState(false)
@@ -543,22 +542,6 @@ export default function Browser({ onSelectMedia, onContextMenu, mediaTypeFilter,
       btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' })
     }
   }, [focusedProvider, providerTrackRef])
-
-  // Track scroll position
-  useEffect(() => {
-    if (scrollRef.current) {
-      const handleScroll = () => setScrollPosition(scrollRef.current?.scrollTop || 0)
-      scrollRef.current.addEventListener('scroll', handleScroll)
-      return () => scrollRef.current?.removeEventListener('scroll', handleScroll)
-    }
-  }, [])
-
-  // Restore scroll position on mount
-  useEffect(() => {
-    if (scrollRef.current && scrollPosition > 0) {
-      scrollRef.current.scrollTop = scrollPosition
-    }
-  }, [scrollPosition])
 
   const visibleRows = getVisibleRows()
 
